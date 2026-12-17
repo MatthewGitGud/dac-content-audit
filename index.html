@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Content audit · DAC Insights</title>
-<meta name="claude:search" content="A job candidate's content audit of a marketing agency's own Insights library, written for its content team. It sorts findings into consolidate, create, optimize and expand, shows the library by topic and format, maps 38 AI search pieces spread across five formats, and ends with a full sample content brief for a hub page and a 90-day plan. It reads like an agency strategy memo with pastel tiles and heavy italic headings.">
+<meta name="claude:search" content="A job candidate's content audit of a marketing agency's own Insights library, written for its content team. It opens with a test of 19 AI answers from Google AI Overviews, Perplexity and ChatGPT showing how rarely the agency's own AI search content is cited, and that none named it as an agency to hire. It then maps 38 AI search pieces across five formats, sorts fixes into consolidate, create, optimize and expand, and ends with a sample content brief for a hub page and a 90-day plan. It reads like an agency strategy memo with pastel tiles and heavy italic headings.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,700;0,6..12,800;1,6..12,800;1,6..12,900&display=swap" rel="stylesheet">
@@ -27,7 +27,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",
 .lb{background:var(--panel)}.gr{background:var(--grey)}
 .ink{background:#171616;color:#f2f2f2}
 h1,h2{font-weight:900;font-style:italic;letter-spacing:-.01em;margin:0}
-h1{font-size:clamp(34px,4.6vw,52px);line-height:1.06;margin-top:18px;max-width:19ch}
+h1{font-size:clamp(32px,4.2vw,48px);line-height:1.06;margin-top:18px;max-width:20ch}
 h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;max-width:26ch}
 h3{font-size:20px;line-height:1.25;font-weight:800;margin:0}
 p{margin:0 0 10px;max-width:66ch}
@@ -45,8 +45,39 @@ a{color:var(--link)}
 .sum div{padding:12px 16px 12px 0;border-bottom:1px solid var(--rule)}
 .sum b{display:block;font-size:clamp(28px,3.2vw,40px);font-weight:900;font-style:italic;line-height:1}
 .sum span{font-size:14px;color:var(--mute);display:block;margin-top:4px;line-height:1.35}
+/* AI test card */
+.test{background:var(--panel);border-radius:5px;padding:20px 22px;display:flex;flex-direction:column;gap:16px}
+.test .lead{font-weight:900;font-style:italic;font-size:clamp(21px,2vw,26px);line-height:1.12}
+.test .lead small{display:block;font-style:normal;font-weight:700;font-size:14px;color:var(--mute);margin-top:6px;line-height:1.35}
+.eng{display:grid;grid-template-columns:7.4em minmax(0,1fr) 4.4em;gap:6px 12px;align-items:center}
+.eng+.eng{margin-top:10px}
+.eng .nm{font-weight:800;font-size:15px;line-height:1.2}
+.eng .ct{font-weight:900;font-style:italic;font-size:22px;text-align:right;line-height:1;white-space:nowrap}
+@media(max-width:520px){.eng{grid-template-columns:minmax(0,1fr) auto}.eng .dots{grid-column:1/-1;grid-row:2}}
+.dots{display:flex;flex-wrap:wrap;gap:4px}
+.dots i{width:20px;height:20px;border-radius:4px;background:var(--bg);border:1px solid var(--rule)}
+.dots i.y,.key i.y{background:var(--mint);border-color:var(--mint)}
+.dots i.c,.key i.c{background:var(--sand);border-color:var(--sand)}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{width:12px;height:12px;border-radius:3px;display:inline-block;border:1px solid var(--rule);background:var(--bg)}
+.ask{background:var(--bg);border-radius:5px;padding:14px 16px;font-size:15px}
+.ask .q{font-weight:800;margin-bottom:8px;line-height:1.3}
+.ask dl{margin:0;display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:4px 10px;line-height:1.4}
+.ask dt{font-weight:800}.ask dd{margin:0}
+.ask .none{margin-top:12px;display:inline-block;background:var(--blush);color:#171616;font-weight:900;font-style:italic;font-size:19px;padding:4px 12px;border-radius:5px}
+/* test table + notes */
+.qt td small{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+.qt td.r{white-space:nowrap}
+.qt td.no{color:var(--mute)}.qt td.no::before{color:var(--ink)}
+.lb .qt th{border-bottom-color:var(--ink)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:6px;margin-top:24px}
+.notes>div{background:var(--bg);border-radius:5px;padding:16px 18px}
+.notes h3{font-size:18px;margin-bottom:6px}
+.notes p{font-size:15px;margin:0}
 /* verb board */
-.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:6px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:6px;margin-top:18px}
+@media(max-width:1020px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.board{grid-template-columns:minmax(0,1fr)}}
 .board a{display:flex;flex-direction:column;color:#171616;text-decoration:none;border-radius:5px;padding:18px 18px 16px}
 .board .x{margin-top:auto;padding-top:14px;font-weight:900;font-style:italic;font-size:clamp(34px,4vw,48px);line-height:1}
@@ -137,68 +168,81 @@ td.n.zero{color:#171616;background:var(--blush)}
 <div class="wrap hero">
 <div>
 <span class="tab">Content audit · DAC Insights</span>
-<h1>DAC has 38 pieces on AI search and no page that ties them together</h1>
-<p class="dek">The Content Strategist role reviews content and recommends what to optimize, create, expand or consolidate. So I ran that review on DAC's own Insights library, using its llms.txt (706 entries) and post sitemap. The expertise is all there. It's spread across five formats, with duplicates, no hub, and a machine-readable index that undersells it.</p>
+<h1>DAC sells findability, but AI rarely cites its own 38 pieces on AI search</h1>
+<p class="dek">DAC helps brands get found in Google and AI answers, so I checked whether its own content gets found. I asked Google, ChatGPT and Perplexity 19 questions that DAC has already written about. They cited DAC's site 3 times. Asked which agency to hire, none of them named DAC. Below: the test, why it happens, and what I'd fix as DAC's Content Strategist.</p>
 <p class="meta">For DAC's content and SEO team, hiring a Content Strategist · From Matthew Tse, a candidate for the role · Checked 17 Dec 2026 · Not affiliated with DAC Group</p>
-<div class="notice">Built from DAC's public files only. Please keep it within the team.</div>
+<div class="notice">Built from DAC's public files and public AI answers. Please keep it within the team.</div>
 </div>
 
-<div class="board" aria-label="Recommendations by type">
-<a class="t-con" href="#consolidate"><div class="v">Consolidate</div><div class="n">11 pieces into 4</div><ul><li>2 articles listed twice</li><li>2 ChatGPT ads posts</li><li>5 AI Overviews how-to guides</li></ul><div class="x">11 → 4</div></a>
-<a class="t-cre" href="#create"><div class="v">Create</div><div class="n">1 hub, 3 vertical pages</div><ul><li>An AI search hub (sample brief below)</li><li>Automotive, banking and restaurant pages that pair case studies with articles</li></ul><div class="x">+4 pages</div></a>
-<a class="t-opt" href="#optimize"><div class="v">Optimize</div><div class="n">The files AI systems read first</div><ul><li>llms.txt summary, titles and descriptions</li><li>Sitemap last-modified dates</li></ul><div class="x">2 files</div></a>
-<a class="t-exp" href="#expand"><div class="v">Expand</div><div class="n">Short news into lasting pages</div><ul><li>8 AI Overviews news items into a timeline</li><li>Development and analytics topics to match the services</li></ul><div class="x">8 → 1</div></a>
+<div class="test" aria-label="AI answer test results">
+<div class="lead">I asked AI 19 questions DAC has already written about<small>One run each on 17 Dec 2026, from Canada. Every question is listed below.</small></div>
+<div>
+<div class="eng"><span class="nm">Google AI Overviews</span><span class="dots" id="d-g" role="img" aria-label="1 of 11 answers cited dacgroup.com"></span><b class="ct">1 of 11</b></div>
+<div class="eng"><span class="nm">Perplexity</span><span class="dots" id="d-p" role="img" aria-label="2 of 4 answers cited dacgroup.com"></span><b class="ct">2 of 4</b></div>
+<div class="eng"><span class="nm">ChatGPT</span><span class="dots" id="d-c" role="img" aria-label="0 of 4 answers cited dacgroup.com; 1 used a DAC article but linked to a copy on another site"></span><b class="ct">0 of 4</b></div>
+</div>
+<div class="key"><span><i class="y"></i>Cited dacgroup.com</span><span><i class="c"></i>Used DAC's article, linked to a copy elsewhere</span><span><i></i>DAC not cited</span></div>
+<div class="ask"><div class="q">Asked which agencies help multi-location brands get found in AI search:</div>
+<dl><dt>Google</dt><dd>Ignite Visibility, WebFX, iPullRank, dNOVO Group, Search Engine People</dd>
+<dt>Perplexity</dt><dd>Ignite Visibility, WebFX, Thrive, Cited, Arc4 and 5 more</dd>
+<dt>ChatGPT</dt><dd>Victorious, Nativz, Garage Collective, Search Agency, BB Media</dd></dl>
+<span class="none">DAC: named 0 times</span></div>
 </div>
 </div>
 <div class="wrap">
 <div class="sum">
 <div><b>38</b><span>Insights pieces on AI search, across 5 formats</span></div>
-<div><b>0</b><span>hub or service pages for AI search in the llms.txt</span></div>
-<div><b>2</b><span>articles listed twice, under different URLs</span></div>
-<div><b>987 of 998</b><span>URLs in the first post sitemap share two last-modified dates</span></div>
+<div><b>3 of 19</b><span>AI answers that cited dacgroup.com</span></div>
+<div><b>0 of 3</b><span>answers to "which agency?" that named DAC</span></div>
+<div><b>0</b><span>hub or service pages for AI search in DAC's llms.txt</span></div>
 </div>
 </div>
 </header>
 
 <nav class="nav scroll" aria-label="Sections">
-<a href="#library">The library</a><a href="#ai-search">AI search, five formats</a><a href="#consolidate">Recommendations</a><a href="#brief">Sample brief</a><a href="#first-90">First 90 days</a><a href="#method">Method</a>
+<a href="#test">The test</a><a href="#ai-search">Why it happens</a><a href="#fixes">What I'd do</a><a href="#library">The library</a><a href="#brief">Sample brief</a><a href="#first-90">First 90 days</a><a href="#method">Method</a>
 </nav>
 
-<section class="band lb" id="library">
+<section class="band lb" id="test">
 <div class="wrap">
-<h2>Where DAC writes, and where it doesn't</h2>
-<p>DAC's llms.txt lists the latest 200 articles. Local search, strategy, paid media and SEO dominate. Development and analytics, which DAC sells as full service lines, are thin.</p>
-<div class="two">
-<div>
-<h3>Latest 200 articles, by category</h3>
-<div id="cats" style="margin-top:10px"></div>
-<p class="cap">Orange: categories with three or more service pages but few articles.</p>
+<h2>The test: 19 questions, 3 citations</h2>
+<p>Each question matches something DAC has published. Google got the short search-style version; Perplexity and ChatGPT got the full question. Blank cells weren't asked.</p>
+<table class="stack qt">
+<thead><tr><th>What I asked</th><th>DAC's piece on it</th><th>Google</th><th>Perplexity</th><th>ChatGPT</th><th>Who Google cited instead</th></tr></thead>
+<tbody id="qs"></tbody>
+</table>
+<div class="notes">
+<div><h3>Matching titles weren't enough</h3><p>DAC has a white paper called "AI Overviews vs. the Maps Pack" and a playbook on local AI search readiness. Google answered both questions without citing either, and neither made the first page of results.</p></div>
+<div><h3>Platforms took DAC's home turf</h3><p>On the multi-location questions, Google cited SOCi, Uberall, Birdeye and Rio SEO. All four sell to multi-location brands, the readers DAC's playbook is written for.</p></div>
+<div><h3>When AI did use DAC, the link often went elsewhere</h3><p>Of 4 answers that used DAC's work, 3 linked to a PDF, a copy on another site, or a URL that isn't the one in DAC's own index.</p></div>
+<div><h3>Nobody named DAC as an agency to hire</h3><p>Google's answer even listed two Canadian agencies as local options. DAC has no AI search service page for an answer like that to point to.</p></div>
 </div>
-<div>
-<h3>Everything else in the library</h3>
-<div id="fmts" style="margin-top:10px"></div>
-<p class="cap">Counts from the llms.txt sections, 17 Dec 2026.</p>
-</div>
-</div>
+<p style="margin-top:18px">The fix isn't more content. It's fewer, stronger pages, one page that ties them together, and clean URLs. That's what the rest of this page covers.</p>
 </div>
 </section>
 
 <section class="band gr" id="ai-search">
 <div class="wrap">
-<h2>AI search, in five formats, with no front door</h2>
+<h2>Why: 38 pieces in five formats, and no page that ties them together</h2>
 <p>38 pieces have AI search, AI Overviews or ChatGPT in the title or summary. A reader, or an AI system, landing on any one of them has no page that shows the whole body of work. One topic, "SEO success looks different now", exists as an article, a webinar and a podcast.</p>
 <div class="scroll"><div class="fmt" id="fmt"></div></div>
 <p class="cap">Highlighted: the same topic published in three formats. Lists show a selection from each format.</p>
 </div>
 </section>
 
-<section class="band" id="consolidate">
+<section class="band" id="fixes">
 <div class="wrap">
-<h2>Recommendations</h2>
+<h2>What I'd do</h2>
 <p class="cap">Grouped the way the role describes the work. Open "See the evidence" for the detail.</p>
+<div class="board" aria-label="Recommendations by type">
+<a class="t-con" href="#consolidate"><div class="v">Consolidate</div><div class="n">11 pieces into 4</div><ul><li>2 articles listed twice</li><li>2 ChatGPT ads posts</li><li>5 AI Overviews how-to guides</li></ul><div class="x">11 → 4</div></a>
+<a class="t-cre" href="#create"><div class="v">Create</div><div class="n">1 hub, 3 industry pages</div><ul><li>An AI search hub (sample brief below)</li><li>Automotive, banking and restaurant pages that pair case studies with articles</li></ul><div class="x">+4 pages</div></a>
+<a class="t-opt" href="#optimize"><div class="v">Optimize</div><div class="n">What AI reads and links to</div><ul><li>llms.txt summary, titles and descriptions</li><li>Sitemap last-modified dates</li><li>Which URL gets the citation</li></ul><div class="x">3 fixes</div></a>
+<a class="t-exp" href="#expand"><div class="v">Expand</div><div class="n">Short news into lasting pages</div><ul><li>8 AI Overviews news items into a timeline</li><li>Development and analytics topics to match the services</li></ul><div class="x">8 → 1</div></a>
+</div>
 <div class="iss">
 
-<article class="row">
+<article class="row" id="consolidate">
 <div><span class="tag t-con">Consolidate</span><span class="tag pr">Do first</span>
 <h3>Two articles are published twice</h3>
 <p>"4 ways CRO can enhance SEO performance" and "Unlocking insights: Industry benchmarks for Google Business Profile metrics in 2023" each appear twice in the index, under URLs ending -2 or -3. Duplicates split links and leave Google to guess which version should rank.</p></div>
@@ -214,7 +258,7 @@ td.n.zero{color:#171616;background:var(--blush)}
 <article class="row">
 <div><span class="tag t-con">Consolidate</span>
 <h3>Five how-to guides on AI Overviews compete with each other</h3>
-<p>Each answers some version of "how do I get cited in AI Overviews?". Apart, they compete for the same searches; together, they'd be DAC's strongest page on the topic. The two ChatGPT ads posts have the same problem on a smaller scale.</p></div>
+<p>Each answers some version of "how do I get cited in AI Overviews?". Apart, they compete for the same searches; together, they'd be DAC's strongest page on the topic. In the test, Google, Perplexity and ChatGPT all answered that question without citing any of the five. The two ChatGPT ads posts have the same problem on a smaller scale.</p></div>
 <div class="fix"><div class="k">Action <span>1 sprint</span></div>Merge the five into one guide, "How to get cited in Google AI Overviews", updated quarterly with a visible changelog, and redirect the rest. Merge the ChatGPT ads posts into one living page with dated updates.</div>
 <details><summary>See the evidence</summary>
 <pre>search-optimization/google-ai-overviews-how-to-get-content-cited
@@ -231,7 +275,7 @@ paid-media/chatgpt-ads-emerging-consideration-opportunity</pre>
 <article class="row" id="create">
 <div><span class="tag t-cre">Create</span><span class="tag pr">Highest value</span>
 <h3>An AI search hub that the 38 pieces can point to</h3>
-<p>None of the 38 service pages in DAC's llms.txt is about AI search or GEO. The nearest commercial page is TotalSERP. So the thought leadership has nowhere to send a reader who's ready to talk. A hub fixes that, and gives AI systems one page to cite for "DAC on AI search".</p></div>
+<p>None of the 38 service pages in DAC's llms.txt is about AI search or GEO. The nearest commercial page is TotalSERP. So the thought leadership has nowhere to send a reader who's ready to talk, and in the test no AI answer named DAC as an agency to hire. A hub fixes that, and gives AI systems one page to cite for "DAC on AI search".</p></div>
 <div class="fix"><div class="k">Action <span>2–3 weeks</span></div>Build <code>/insights/ai-search/</code> from the brief below. Link every AI search piece to it, and link the hub to TotalSERP, Local SEO and the Local AI Search Readiness Playbook.</div>
 <details><summary>See the evidence</summary>
 <pre>llms.txt "Services" (38 entries): Search Engine Optimization, SEO Content, SEO Audit,
@@ -269,6 +313,19 @@ llms.txt "Techs": TotalSERP – "the AI-powered, enterprise SEO solution to domi
 - [What marketers get wrong about ad frequency](…): Is there an optimal ad frequency?
 - [Meta Muse: How agentic AI could reshape the customer journey](…): plore how Meta Muse could reshape…
 Pages: "ABM CONTACT PAGE" /snapshot-request · "EV CHARGING" /ev-charging and /ev-ladenstationen-sichtbarkeit</pre>
+</details>
+</article>
+
+<article class="row">
+<div><span class="tag t-opt">Optimize</span><span class="tag pr">Do first</span>
+<h3>Make sure AI cites the right DAC page</h3>
+<p>When AI answers did use DAC's work, the link mostly went somewhere weaker. Perplexity cited the Maps Pack white paper as a bare PDF, with no navigation or next step. It cited the ChatGPT Ads post at a <code>/blog/none/</code> address, not the <code>/paid-media/</code> one in DAC's llms.txt. ChatGPT linked to a copy of that post on creativebrief.com.</p></div>
+<div class="fix"><div class="k">Action <span>1–2 days</span></div>Put each white paper's key findings on its HTML page so that page is the stronger source. Redirect <code>/blog/none/</code> URLs to their category address, or point their canonical tag there. Add a "first published on dacgroup.com" link to copies DAC places on other sites.</div>
+<details><summary>See the evidence</summary>
+<pre>Perplexity  dacgroup.com/wp-content/uploads/2025/08/AI-Overviews-vs.-the-Maps-Pack-Whitepaper-DAC-1.pdf
+Perplexity  dacgroup.com/en-ca/insights/blog/none/chatgpt-ads-emerging-consideration-opportunity/
+llms.txt    dacgroup.com/insights/blog/paid-media/chatgpt-ads-emerging-consideration-opportunity
+ChatGPT     creativebrief.com/user_files/26635/…ChatGPT Ads_ An emerging opportunity… _ DAC.pdf</pre>
 </details>
 </article>
 
@@ -318,6 +375,25 @@ Services in llms.txt: Web Development, Web Design, Data Integration,
 </div>
 </section>
 
+<section class="band lb" id="library">
+<div class="wrap">
+<h2>Where DAC writes, and where it doesn't</h2>
+<p>DAC's llms.txt lists the latest 200 articles. Local search, strategy, paid media and SEO dominate. Development and analytics, which DAC sells as full service lines, are thin.</p>
+<div class="two">
+<div>
+<h3>Latest 200 articles, by category</h3>
+<div id="cats" style="margin-top:10px"></div>
+<p class="cap">Orange: categories with three or more service pages but few articles.</p>
+</div>
+<div>
+<h3>Everything else in the library</h3>
+<div id="fmts" style="margin-top:10px"></div>
+<p class="cap">Counts from the llms.txt sections, 17 Dec 2026.</p>
+</div>
+</div>
+</div>
+</section>
+
 <section class="band ink" id="brief">
 <div class="wrap">
 <h2>Sample brief: the AI search hub</h2>
@@ -331,7 +407,7 @@ Services in llms.txt: Web Development, Web Design, Data Integration,
 <dt>Job of the page</dt><dd>Be the one page DAC's team links to, and AI systems cite, on how AI search affects local and enterprise brands. Move ready readers to the Local AI Search Readiness Playbook and TotalSERP.</dd>
 <dt>Intent</dt><dd>Informational, leaning commercial: "how do AI Overviews choose sources", "AI search for multi-location brands", "GEO vs SEO".</dd>
 <dt>Signals to gather first</dt><dd>Owned: the 38 pieces and their traffic. Earned: where DAC is already cited in AI answers and industry press. Perceived: what clients and Reddit threads say AI search is doing to them.</dd>
-<dt>Success at 90 days</dt><dd>Cited for 5 of 20 tracked prompts; every AI search piece links in; playbook downloads from the hub.</dd>
+<dt>Success at 90 days</dt><dd>Twice the 17 Dec baseline of 3 cited answers in 19; named in at least one "which agency" answer; every AI search piece links in; playbook downloads from the hub.</dd>
 </dl>
 <button class="copy" type="button" id="copy">Copy the brief</button>
 </div>
@@ -353,12 +429,12 @@ Services in llms.txt: Web Development, Web Design, Data Integration,
 <li>Agree the optimize / create / expand / consolidate rules with SEO and paid.</li></ul></div>
 <div><h3>Days 31–60: build the hub</h3><ul>
 <li>Merge the five AI Overviews guides; launch the hub with its timeline.</li>
-<li>Track 20 AI search prompts weekly for DAC and three rival agencies.</li>
+<li>Re-run this 19-question AI test every week for DAC and three rival agencies.</li>
 <li>Draft the automotive industry page.</li></ul></div>
 <div><h3>Days 61–90: make it repeatable</h3><ul>
 <li>Turn this audit into a template for client content reviews and pitches.</li>
 <li>Ship the banking and restaurant pages.</li>
-<li>Report hub citations, traffic and playbook downloads.</li></ul></div>
+<li>Report citations against the 17 Dec baseline, plus hub traffic and playbook downloads.</li></ul></div>
 </div>
 </div>
 </section>
@@ -368,6 +444,8 @@ Services in llms.txt: Web Development, Web Design, Data Integration,
 <h2>Method</h2>
 <ul class="src">
 <li>Read DAC's llms.txt (706 entries across 15 sections), robots.txt, sitemap index (27 sitemaps) and the first post sitemap (998 URLs) on 17 Dec 2026. Grouped articles by the category in their URL and matched titles and summaries to topics and industries.</li>
+<li>AI answer test, 17 Dec 2026, collected through DataForSEO's search and AI answer APIs. Google: 11 searches with the AI Overview loaded, plus the first page of results (desktop, English, location Toronto). Perplexity: 4 questions to its Sonar model with web search (Canada). ChatGPT: the same 4 questions to GPT-4o mini through OpenAI's API with web search (Canada).</li>
+<li>Each question was asked once. AI answers change from run to run, and the ChatGPT app can answer differently from the API, so read the test as a snapshot, not a ranking. Google labels its AI Overview sources by name behind redirect links, so I matched those on the source name; Perplexity and ChatGPT give full URLs.</li>
 <li>The llms.txt lists only the latest 200 articles, so topic counts describe recent publishing, not the full archive.</li>
 <li>DAC's firewall rate-limits repeated requests, so I didn't check individual articles' schema or internal links. That's the next step with crawl access.</li>
 <li>Colours come from DAC's theme stylesheet. The heading font is a free stand-in for DAC's licensed Avenir.</li>
@@ -379,6 +457,26 @@ Services in llms.txt: Web Development, Web Design, Data Integration,
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const bars=(id,rows)=>{const mx=Math.max(...rows.map(r=>r[1]));document.getElementById(id).innerHTML=rows.map(r=>`<div class="br${r[2]?' low':''}"><span>${esc(r[0])}</span><div class="tr"><div class="fl" style="width:${(r[1]/mx*100).toFixed(1)}%"></div></div><b>${r[1]}</b></div>`).join('')};
+// AI answer test, 17 Dec 2026. [as asked of Perplexity/ChatGPT or Google, Google's wording if different, DAC piece, google, perplexity, chatgpt, cited instead]
+// y = cited dacgroup.com, c = used DAC's article but linked to a copy elsewhere, n = DAC not cited, '' = not asked
+const Q=[
+['How do I get my content cited in Google AI Overviews?','how to get content cited in Google AI Overviews','Latest innovations in Google AI Overviews: How to get your content cited','n','n','n','Google for Developers, Semrush, CXL'],
+['How are Google AI Overviews changing local search and the map pack for multi-location brands?','AI Overviews vs local map pack','AI Overviews vs. the Maps Pack (white paper)','n','y','n','Semrush, Search Engine Journal, Search Engine Roundtable'],
+['Are ChatGPT ads worth testing for brands right now?','are ChatGPT ads worth it for brands','ChatGPT Ads: An emerging opportunity, but not yet a performance replacement','n','y','c','Business Insider, OpenAI Help Center, Rankwyre'],
+['Which agencies help multi-location brands get found in AI search like ChatGPT and Google AI Overviews?','best agency for AI search visibility for multi-location brands','No AI search service page','n','n','n','Named Ignite Visibility, WebFX, iPullRank'],
+['how AI Overviews affect local search for multi-location brands','','AI is rewriting local search (webinar)','n','','','SOCi, Search Engine Land, Revved Digital'],
+['local AI search readiness for multi-location brands','','The 2026 Local AI Search Readiness Playbook','n','','','SOCi, Uberall, Birdeye'],
+['AI search strategy for multi-location brands','','Don\'t go chasing AI yet: prioritizing SEO vs. AI search (webinar)','n','','','Rio SEO, eSEOspace, Averi AI'],
+['GEO vs SEO what is the difference','','SEO success looks different now: a six-step framework for SEO, GEO and AIO (podcast)','n','','','Envisionit, WebWave, Rankshift'],
+['how restaurant brands show up in AI search','','AI search, local choice: How restaurant brands win location by location','n','','','Localyser, Local Falcon, Pepper Content'],
+['what Businesses in ChatGPT means for marketers','','Businesses in ChatGPT: What marketers need to know','y','','','Also cited: OpenAI, growthx.ai'],
+['how to tie AI search visibility to KPIs','','Fix your KPI blind spots: How to finally tie AI search to performance (webinar)','n','','','Local Falcon, Scalenut, Wellows']
+];
+const cell=v=>v==='y'?'<span class="tag t-cre">Cited</span>':v==='c'?'<span class="tag t-exp">Via a copy</span>':v==='n'?'No':'';
+document.getElementById('qs').innerHTML=Q.map(q=>`<tr><td>${esc(q[0])}${q[1]?`<small>Google: ${esc(q[1])}</small>`:''}</td><td>${esc(q[2])}</td>${[q[3],q[4],q[5]].map(v=>`<td class="r${v==='n'?' no':''}">${cell(v)}</td>`).join('')}<td>${esc(q[6])}</td></tr>`).join('');
+const lab={y:'cited dacgroup.com',c:'used a DAC article, linked to a copy elsewhere',n:'DAC not cited'};
+[['d-g',3],['d-p',4],['d-c',5]].forEach(([id,k])=>{document.getElementById(id).innerHTML=Q.filter(q=>q[k]).map(q=>`<i class="${q[k]==='n'?'':q[k]}" title="${esc((q[k===3&&q[1]?1:0]))}: ${lab[q[k]]}"></i>`).join('')});
+
 bars('cats',[['Local search',53],['Strategy',44],['Paid media',40],['Search optimization',38],['Analytics',13,1],['Creative',10],['Development',2,1]]);
 bars('fmts',[['Local search news',149],['Awards',75],['Contributing experts',55],['Whitepapers',37],['Podcasts',26],['Webinars',24],['Case studies',12]]);
 
