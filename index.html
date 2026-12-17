@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Content audit · DAC Insights</title>
+<meta name="claude:search" content="A job candidate's content audit of a marketing agency's own Insights library, written for its content team. It sorts findings into consolidate, create, optimize and expand, shows the library by topic and format, maps 38 AI search pieces spread across five formats, and ends with a full sample content brief for a hub page and a 90-day plan. It reads like an agency strategy memo with pastel tiles and heavy italic headings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,700;0,6..12,800;1,6..12,800;1,6..12,900&display=swap" rel="stylesheet">
+<style>
+/* From dacgroup.com's theme CSS: ink #171616, charcoal #363534, light blue #eff9fe, sky #acd8f3, mint #c7f2b3,
+   sand #fcd48d, blush #fabfbf, orange #faa41a, link blue #0073aa. Headings Avenir LT Heavy italic (licensed;
+   Nunito Sans stands in), radius 4–5px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#171616);--ink:light-dark(#171616,#f2f2f2);--mute:light-dark(#525252,#b9b6b3);
+--panel:light-dark(#eff9fe,#232525);--grey:light-dark(#f2f2f2,#201f1f);--rule:light-dark(#e0e0e0,#3a3837);
+--sky:#acd8f3;--mint:#c7f2b3;--sand:#fcd48d;--blush:#fabfbf;--orange:#faa41a;--link:light-dark(#0073aa,#74c1ec);
+--dark:#363534;--code:light-dark(#f2f2f2,#0f0e0e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",avenir,Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lb{background:var(--panel)}.gr{background:var(--grey)}
+.ink{background:#171616;color:#f2f2f2}
+h1,h2{font-weight:900;font-style:italic;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(34px,4.6vw,52px);line-height:1.06;margin-top:18px;max-width:19ch}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;max-width:26ch}
+h3{font-size:20px;line-height:1.25;font-weight:800;margin:0}
+p{margin:0 0 10px;max-width:66ch}
+h2+p{margin-top:14px}
+a{color:var(--link)}
+.tab{display:inline-block;background:#171616;color:#fff;font-weight:800;font-size:14px;padding:6px 14px;border-radius:5px}
+:root[data-theme=dark] .tab{background:var(--sky);color:#171616}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tab{background:var(--sky);color:#171616}}
+.dek{font-size:clamp(18px,1.5vw,20px);margin-top:16px;max-width:54ch}
+.meta{color:var(--mute);font-size:14px;margin-top:14px;max-width:70ch}
+.notice{background:var(--panel);border-radius:5px;padding:9px 14px;font-size:14px;margin-top:14px;max-width:66ch}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:stretch}
+@media(max-width:980px){.hero{grid-template-columns:minmax(0,1fr)}}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));margin-top:32px;border-top:2px solid var(--ink)}
+.sum div{padding:12px 16px 12px 0;border-bottom:1px solid var(--rule)}
+.sum b{display:block;font-size:clamp(28px,3.2vw,40px);font-weight:900;font-style:italic;line-height:1}
+.sum span{font-size:14px;color:var(--mute);display:block;margin-top:4px;line-height:1.35}
+/* verb board */
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:6px}
+@media(max-width:520px){.board{grid-template-columns:minmax(0,1fr)}}
+.board a{display:flex;flex-direction:column;color:#171616;text-decoration:none;border-radius:5px;padding:18px 18px 16px}
+.board .x{margin-top:auto;padding-top:14px;font-weight:900;font-style:italic;font-size:clamp(34px,4vw,48px);line-height:1}
+.board a:hover{outline:2px solid #171616}
+.board .v{font-weight:900;font-style:italic;font-size:26px;line-height:1}
+.board .n{font-size:14px;font-weight:700;margin:4px 0 8px}
+.board ul{margin:0;padding-left:17px;font-size:14px;line-height:1.4}.board li{margin-bottom:3px}
+.t-con{background:var(--blush)}.t-cre{background:var(--mint)}.t-opt{background:var(--sky)}.t-exp{background:var(--sand)}
+.nav{display:flex;gap:24px;border-block:1px solid var(--rule);padding:12px max(5vw,16px);font-size:14px;font-weight:800;white-space:nowrap;background:var(--bg)}
+.nav a{color:var(--ink);text-decoration:none}.nav a:hover{color:var(--link)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}
+code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px}
+code{overflow-wrap:anywhere;background:var(--code);padding:1px 5px;border-radius:4px}
+pre{background:var(--code);padding:12px 14px;margin:8px 0 12px;line-height:1.5;border:1px solid var(--rule);border-radius:5px}
+.cap{font-size:13px;color:var(--mute);margin-top:10px}
+/* library chart */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;margin-top:22px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.br{display:grid;grid-template-columns:150px minmax(0,1fr) 40px;gap:10px;align-items:center;padding:5px 0;font-size:15px}
+.br .tr{height:22px;background:var(--grey);border-radius:4px}
+.lb .br .tr,.lb .res{background:var(--bg)}
+.br .fl{height:100%;background:var(--sky);border-radius:4px}
+.br.low .fl{background:var(--orange)}
+.br b{text-align:right;font-weight:800}
+/* format columns */
+.fmt{display:grid;grid-template-columns:repeat(5,minmax(170px,1fr));gap:6px;margin-top:20px;min-width:900px}
+.fmt>div{background:var(--bg);border-radius:5px;padding:14px}
+.fmt h3{font-size:17px;display:flex;justify-content:space-between;gap:8px}
+.fmt h3 span{font-style:italic;font-weight:900}
+.fmt ul{list-style:none;margin:10px 0 0;padding:0;font-size:13px;line-height:1.35}
+.fmt li{padding:6px 0;border-top:1px solid var(--rule)}
+.fmt li.same{background:var(--sand);color:#171616;margin-inline:-6px;padding-inline:6px;border-radius:4px;border-top-color:transparent}
+/* rows */
+.iss{margin-top:22px;border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px 32px;padding:24px 0;border-bottom:1px solid var(--rule)}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr)}}
+.row h3{margin:10px 0 6px}
+.row p{margin:0}
+.fix{background:var(--panel);padding:14px 16px;align-self:start;border-radius:5px}
+.gr .fix{background:var(--bg)}
+.fix .k{font-weight:800;font-size:14px;margin-bottom:4px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.fix .k span{font-weight:400;color:var(--mute)}
+.tag{display:inline-block;font-weight:800;font-size:13px;padding:2px 10px;border-radius:4px;color:#171616}
+.tag+.tag{margin-left:4px}
+.tag.pr{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+details{grid-column:1/-1}
+summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--link);min-height:36px;display:flex;align-items:center;width:max-content;max-width:100%}
+details ul{margin:4px 0 8px;padding-left:20px;font-size:15px}
+/* verticals table */
+table{border-collapse:collapse;width:100%;margin-top:18px;font-size:15px}
+th{text-align:left;font-weight:800;padding:10px 12px;border-bottom:2px solid var(--ink);vertical-align:bottom}
+td{padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.n{font-weight:900;font-style:italic;font-size:20px}
+td.n.zero{color:#171616;background:var(--blush)}
+/* brief */
+.brief{background:var(--bg);color:var(--ink);border-radius:5px;margin-top:22px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+@media(max-width:860px){.brief{grid-template-columns:minmax(0,1fr)}}
+.brief .l{padding:22px;background:var(--mint);color:#171616;border-radius:5px 0 0 5px}
+@media(max-width:860px){.brief .l{border-radius:5px 5px 0 0}}
+.brief .r{padding:22px}
+.brief dl{margin:0}
+.brief dt{font-weight:800;font-size:14px;margin-top:12px}
+.brief dt:first-child{margin-top:0}
+.brief dd{margin:2px 0 0;font-size:15px}
+.brief h3{font-size:22px;font-style:italic;font-weight:900;margin-bottom:6px}
+.out{counter-reset:o;list-style:none;padding:0;margin:8px 0 0}
+.out li{counter-increment:o;padding:10px 0 10px 40px;border-top:1px solid var(--rule);position:relative;font-size:15px}
+.out li::before{content:counter(o);position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:50%;background:var(--sky);color:#171616;font-weight:800;display:grid;place-items:center;font-size:14px}
+.out li b{display:block;font-size:16px}
+.out li small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.copy{min-height:44px;padding:8px 16px;border:2px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:800;font-size:15px;cursor:pointer;border-radius:5px;margin-top:14px}
+.copy:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+/* plan */
+.ninety{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:6px;margin-top:20px}
+.ninety div{padding:18px;border-radius:5px;color:#171616}
+.ninety div:nth-child(1){background:var(--blush)}.ninety div:nth-child(2){background:var(--mint)}.ninety div:nth-child(3){background:var(--sky)}
+.ninety h3{font-size:19px;margin-bottom:8px;font-style:italic;font-weight:900}
+.ninety ul{margin:0;padding-left:18px;font-size:15px}.ninety li{margin-bottom:5px}
+.src{font-size:14px;padding-left:20px}.src li{margin-bottom:4px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:800;font-style:normal;font-size:14px}.stack td:empty{display:none}td.n.zero{background:transparent}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap hero">
+<div>
+<span class="tab">Content audit · DAC Insights</span>
+<h1>DAC has 38 pieces on AI search and no page that ties them together</h1>
+<p class="dek">The Content Strategist role reviews content and recommends what to optimize, create, expand or consolidate. So I ran that review on DAC's own Insights library, using its llms.txt (706 entries) and post sitemap. The expertise is all there. It's spread across five formats, with duplicates, no hub, and a machine-readable index that undersells it.</p>
+<p class="meta">For DAC's content and SEO team, hiring a Content Strategist · From Matthew Tse, a candidate for the role · Checked 17 Dec 2026 · Not affiliated with DAC Group</p>
+<div class="notice">Built from DAC's public files only. Please keep it within the team.</div>
+</div>
+
+<div class="board" aria-label="Recommendations by type">
+<a class="t-con" href="#consolidate"><div class="v">Consolidate</div><div class="n">11 pieces into 4</div><ul><li>2 articles listed twice</li><li>2 ChatGPT ads posts</li><li>5 AI Overviews how-to guides</li></ul><div class="x">11 → 4</div></a>
+<a class="t-cre" href="#create"><div class="v">Create</div><div class="n">1 hub, 3 vertical pages</div><ul><li>An AI search hub (sample brief below)</li><li>Automotive, banking and restaurant pages that pair case studies with articles</li></ul><div class="x">+4 pages</div></a>
+<a class="t-opt" href="#optimize"><div class="v">Optimize</div><div class="n">The files AI systems read first</div><ul><li>llms.txt summary, titles and descriptions</li><li>Sitemap last-modified dates</li></ul><div class="x">2 files</div></a>
+<a class="t-exp" href="#expand"><div class="v">Expand</div><div class="n">Short news into lasting pages</div><ul><li>8 AI Overviews news items into a timeline</li><li>Development and analytics topics to match the services</li></ul><div class="x">8 → 1</div></a>
+</div>
+</div>
+<div class="wrap">
+<div class="sum">
+<div><b>38</b><span>Insights pieces on AI search, across 5 formats</span></div>
+<div><b>0</b><span>hub or service pages for AI search in the llms.txt</span></div>
+<div><b>2</b><span>articles listed twice, under different URLs</span></div>
+<div><b>987 of 998</b><span>URLs in the first post sitemap share two last-modified dates</span></div>
+</div>
+</div>
+</header>
+
+<nav class="nav scroll" aria-label="Sections">
+<a href="#library">The library</a><a href="#ai-search">AI search, five formats</a><a href="#consolidate">Recommendations</a><a href="#brief">Sample brief</a><a href="#first-90">First 90 days</a><a href="#method">Method</a>
+</nav>
+
+<section class="band lb" id="library">
+<div class="wrap">
+<h2>Where DAC writes, and where it doesn't</h2>
+<p>DAC's llms.txt lists the latest 200 articles. Local search, strategy, paid media and SEO dominate. Development and analytics, which DAC sells as full service lines, are thin.</p>
+<div class="two">
+<div>
+<h3>Latest 200 articles, by category</h3>
+<div id="cats" style="margin-top:10px"></div>
+<p class="cap">Orange: categories with three or more service pages but few articles.</p>
+</div>
+<div>
+<h3>Everything else in the library</h3>
+<div id="fmts" style="margin-top:10px"></div>
+<p class="cap">Counts from the llms.txt sections, 17 Dec 2026.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band gr" id="ai-search">
+<div class="wrap">
+<h2>AI search, in five formats, with no front door</h2>
+<p>38 pieces have AI search, AI Overviews or ChatGPT in the title or summary. A reader, or an AI system, landing on any one of them has no page that shows the whole body of work. One topic, "SEO success looks different now", exists as an article, a webinar and a podcast.</p>
+<div class="scroll"><div class="fmt" id="fmt"></div></div>
+<p class="cap">Highlighted: the same topic published in three formats. Lists show a selection from each format.</p>
+</div>
+</section>
+
+<section class="band" id="consolidate">
+<div class="wrap">
+<h2>Recommendations</h2>
+<p class="cap">Grouped the way the role describes the work. Open "See the evidence" for the detail.</p>
+<div class="iss">
+
+<article class="row">
+<div><span class="tag t-con">Consolidate</span><span class="tag pr">Do first</span>
+<h3>Two articles are published twice</h3>
+<p>"4 ways CRO can enhance SEO performance" and "Unlocking insights: Industry benchmarks for Google Business Profile metrics in 2023" each appear twice in the index, under URLs ending -2 or -3. Duplicates split links and leave Google to guess which version should rank.</p></div>
+<div class="fix"><div class="k">Action <span>1 hour</span></div>Keep the copy with more links and traffic, 301 the other to it, and remove the extra from the sitemap and llms.txt.</div>
+<details><summary>See the evidence</summary>
+<pre>/insights/blog/search-optimization/4-ways-cro-can-enhance-seo-performance
+/insights/blog/search-optimization/4-ways-cro-can-enhance-seo-performance-2
+/insights/blog/local-search/unlocking-insights-industry-benchmarks-for-google-business-profile-metrics-in-2023-2
+/insights/blog/local-search/unlocking-insights-industry-benchmarks-for-google-business-profile-metrics-in-2023-3</pre>
+</details>
+</article>
+
+<article class="row">
+<div><span class="tag t-con">Consolidate</span>
+<h3>Five how-to guides on AI Overviews compete with each other</h3>
+<p>Each answers some version of "how do I get cited in AI Overviews?". Apart, they compete for the same searches; together, they'd be DAC's strongest page on the topic. The two ChatGPT ads posts have the same problem on a smaller scale.</p></div>
+<div class="fix"><div class="k">Action <span>1 sprint</span></div>Merge the five into one guide, "How to get cited in Google AI Overviews", updated quarterly with a visible changelog, and redirect the rest. Merge the ChatGPT ads posts into one living page with dated updates.</div>
+<details><summary>See the evidence</summary>
+<pre>search-optimization/google-ai-overviews-how-to-get-content-cited
+search-optimization/5-aio-optimization-best-practices-every-seo-team-should-be-using
+search-optimization/engineered-them-so-you-dont-have-to-what-you-need-to-do-next
+search-optimization/seo-visibility-checklist-video-walkthrough
+search-optimization/2025-ai-serp-changes-new-strategies-to-gain-local-search-visibility
+
+paid-media/chatgpt-ads-what-brands-need-to-know
+paid-media/chatgpt-ads-emerging-consideration-opportunity</pre>
+</details>
+</article>
+
+<article class="row" id="create">
+<div><span class="tag t-cre">Create</span><span class="tag pr">Highest value</span>
+<h3>An AI search hub that the 38 pieces can point to</h3>
+<p>None of the 38 service pages in DAC's llms.txt is about AI search or GEO. The nearest commercial page is TotalSERP. So the thought leadership has nowhere to send a reader who's ready to talk. A hub fixes that, and gives AI systems one page to cite for "DAC on AI search".</p></div>
+<div class="fix"><div class="k">Action <span>2–3 weeks</span></div>Build <code>/insights/ai-search/</code> from the brief below. Link every AI search piece to it, and link the hub to TotalSERP, Local SEO and the Local AI Search Readiness Playbook.</div>
+<details><summary>See the evidence</summary>
+<pre>llms.txt "Services" (38 entries): Search Engine Optimization, SEO Content, SEO Audit,
+  Local SEO, Content Strategy, Local Presence Management, Reputation Management ...
+  none with AI, GEO or generative in the title or summary
+llms.txt "Techs": TotalSERP – "the AI-powered, enterprise SEO solution to dominate
+  brand discovery across paid, organic, and local channels"</pre>
+</details>
+</article>
+
+<article class="row">
+<div><span class="tag t-cre">Create</span>
+<h3>Industry pages that pair case studies with articles</h3>
+<p>DAC's case studies span automotive, banking, restaurants, fitness and retail. The articles mostly don't. Among the latest 200 there's no automotive article at all, despite the Carfax Canada case study, and one each for banking, restaurants and fitness.</p></div>
+<div class="fix"><div class="k">Action <span>1 page a month</span></div>Start with automotive, banking and restaurants: a page each that leads with the case study, adds two or three articles on that industry's search problems, and ends with the relevant service.</div>
+<details><summary>See the evidence</summary>
+<table class="stack">
+<thead><tr><th>Industry</th><th>Case studies</th><th>Articles in latest 200</th></tr></thead>
+<tbody id="verts"></tbody>
+</table>
+</details>
+</article>
+
+<article class="row" id="optimize">
+<div><span class="tag t-opt">Optimize</span><span class="tag pr">Do first</span>
+<h3>llms.txt undersells DAC to the systems that read it</h3>
+<p>The file's one-line summary is just "DAC". Of the 200 article entries, 18 titles end in stray spaces, and 45 descriptions are under 60 characters, often a teaser question ("Is there an optimal ad frequency?"). One starts mid-word ("plore how Meta Muse…"). Internal names show up too: "ABM CONTACT PAGE", "EV CHARGING". For an agency that sells AI discoverability, this file is a shop window.</p></div>
+<div class="fix"><div class="k">Action <span>1 day</span></div>Write a two-sentence summary of who DAC is and what it does. Trim titles in the template, set descriptions from the meta description instead of the first sentence, and rename or exclude internal pages.</div>
+<details><summary>See the evidence</summary>
+<pre># DAC
+
+&gt; DAC
+
+- [Marketing to AI agents: What brands should (and shouldn't) do](…): Should brands market to AI agents?
+- [What marketers get wrong about ad frequency](…): Is there an optimal ad frequency?
+- [Meta Muse: How agentic AI could reshape the customer journey](…): plore how Meta Muse could reshape…
+Pages: "ABM CONTACT PAGE" /snapshot-request · "EV CHARGING" /ev-charging and /ev-ladenstationen-sichtbarkeit</pre>
+</details>
+</article>
+
+<article class="row">
+<div><span class="tag t-opt">Optimize</span>
+<h3>Sitemap dates tell crawlers nothing</h3>
+<p>In the first of DAC's four post sitemaps, 987 of 998 URLs share a last-modified date of 19 or 20 December 2024: a bulk update, not real edits. Crawlers and AI systems use these dates to judge freshness, so DAC's recent updates can't stand out.</p></div>
+<div class="fix"><div class="k">Action <span>Half a day</span></div>Make sure lastmod changes only when the content does (Yoast follows post_modified, so check what bulk job touched it), and add a visible "Updated" date to the article template.</div>
+<details><summary>See the evidence</summary>
+<pre>post-sitemap.xml: 998 URLs
+  lastmod 2024-12-19: 534   2024-12-20: 453   other dates: 11
+  locales: en-gb 314 · en-ca 287 · fr-ca 124 · de 95 · es 94 · fr 84</pre>
+</details>
+</article>
+
+<article class="row" id="expand">
+<div><span class="tag t-exp">Expand</span>
+<h3>Turn eight AI Overviews news items into one timeline</h3>
+<p>Local Search News has eight short posts tracking AI Overviews, from the US launch to citing Business Profile reviews. Each was useful for a week. Together they're a history nobody else has organized.</p></div>
+<div class="fix"><div class="k">Action <span>2 days</span></div>Add a dated "What changed" timeline to the hub, with each news item as an entry linking back. Add new items as they happen.</div>
+<details><summary>See the evidence</summary>
+<pre>local-search-news/google-launches-ai-overviews-in-us-more-countries-coming-soon
+local-search-news/google-ai-overviews-expanding-to-more-users
+local-search-news/googles-ai-overviews-expand-globally-gain-new-features-and-start-affecting-rankings
+local-search-news/google-tests-ai-overviews-on-right-side-of-search-results
+local-search-news/google-ai-overviews-come-to-circle-to-search
+local-search-news/google-ai-overviews-see-an-all-time-low-while-clickless-google-searches-see-an-all-time-high
+local-search-news/google-tests-replacing-local-map-pack-with-ai-overviews
+local-search-news/google-ai-overviews-begin-citing-individual-business-profile-reviews</pre>
+</details>
+</article>
+
+<article class="row">
+<div><span class="tag t-exp">Expand</span>
+<h3>Write for the service lines the library skips</h3>
+<p>DAC sells web development, web design and data integration, but only 2 of the latest 200 articles sit in the development category. Analytics has 13 articles against business intelligence, data science and web analytics services. Content strategy is a service too, yet only two article summaries mention it.</p></div>
+<div class="fix"><div class="k">Action <span>Ongoing</span></div>Plan one development or analytics piece a month, briefed from questions the sales team already hears, and link each to its service page.</div>
+<details><summary>See the evidence</summary>
+<pre>Latest 200 articles: local-search 53 · strategy 44 · paid-media 40
+  search-optimization 38 · analytics 13 · creative 10 · development 2
+Services in llms.txt: Web Development, Web Design, Data Integration,
+  Business Intelligence, Data Science, Web Analytics, Content Strategy ...</pre>
+</details>
+</article>
+
+</div>
+</div>
+</section>
+
+<section class="band ink" id="brief">
+<div class="wrap">
+<h2>Sample brief: the AI search hub</h2>
+<p style="color:#d8d5d2">How I'd hand this to a writer and an SEO lead. Search terms are starting points to check in SEMrush and Search Console before writing.</p>
+<div class="brief">
+<div class="l">
+<h3>AI search for multi-location brands: DAC's guide</h3>
+<dl>
+<dt>URL</dt><dd>/insights/ai-search/</dd>
+<dt>Reader</dt><dd>Marketing directors at brands with many locations who are watching clicks fall as AI answers grow.</dd>
+<dt>Job of the page</dt><dd>Be the one page DAC's team links to, and AI systems cite, on how AI search affects local and enterprise brands. Move ready readers to the Local AI Search Readiness Playbook and TotalSERP.</dd>
+<dt>Intent</dt><dd>Informational, leaning commercial: "how do AI Overviews choose sources", "AI search for multi-location brands", "GEO vs SEO".</dd>
+<dt>Signals to gather first</dt><dd>Owned: the 38 pieces and their traffic. Earned: where DAC is already cited in AI answers and industry press. Perceived: what clients and Reddit threads say AI search is doing to them.</dd>
+<dt>Success at 90 days</dt><dd>Cited for 5 of 20 tracked prompts; every AI search piece links in; playbook downloads from the hub.</dd>
+</dl>
+<button class="copy" type="button" id="copy">Copy the brief</button>
+</div>
+<div class="r">
+<h3 style="font-style:normal;font-weight:800;font-size:18px">Outline, built from pages DAC already has</h3>
+<ol class="out" id="outline"></ol>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="first-90">
+<div class="wrap">
+<h2>My first 90 days</h2>
+<div class="ninety">
+<div><h3>Days 1–30: clean up</h3><ul>
+<li>Redirect the duplicate posts; fix the llms.txt summary, titles and descriptions.</li>
+<li>Pull Search Console data for all 38 AI search pieces and the full library.</li>
+<li>Agree the optimize / create / expand / consolidate rules with SEO and paid.</li></ul></div>
+<div><h3>Days 31–60: build the hub</h3><ul>
+<li>Merge the five AI Overviews guides; launch the hub with its timeline.</li>
+<li>Track 20 AI search prompts weekly for DAC and three rival agencies.</li>
+<li>Draft the automotive industry page.</li></ul></div>
+<div><h3>Days 61–90: make it repeatable</h3><ul>
+<li>Turn this audit into a template for client content reviews and pitches.</li>
+<li>Ship the banking and restaurant pages.</li>
+<li>Report hub citations, traffic and playbook downloads.</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band lb" id="method">
+<div class="wrap">
+<h2>Method</h2>
+<ul class="src">
+<li>Read DAC's llms.txt (706 entries across 15 sections), robots.txt, sitemap index (27 sitemaps) and the first post sitemap (998 URLs) on 17 Dec 2026. Grouped articles by the category in their URL and matched titles and summaries to topics and industries.</li>
+<li>The llms.txt lists only the latest 200 articles, so topic counts describe recent publishing, not the full archive.</li>
+<li>DAC's firewall rate-limits repeated requests, so I didn't check individual articles' schema or internal links. That's the next step with crawl access.</li>
+<li>Colours come from DAC's theme stylesheet. The heading font is a free stand-in for DAC's licensed Avenir.</li>
+</ul>
+</div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bars=(id,rows)=>{const mx=Math.max(...rows.map(r=>r[1]));document.getElementById(id).innerHTML=rows.map(r=>`<div class="br${r[2]?' low':''}"><span>${esc(r[0])}</span><div class="tr"><div class="fl" style="width:${(r[1]/mx*100).toFixed(1)}%"></div></div><b>${r[1]}</b></div>`).join('')};
+bars('cats',[['Local search',53],['Strategy',44],['Paid media',40],['Search optimization',38],['Analytics',13,1],['Creative',10],['Development',2,1]]);
+bars('fmts',[['Local search news',149],['Awards',75],['Contributing experts',55],['Whitepapers',37],['Podcasts',26],['Webinars',24],['Case studies',12]]);
+
+const fmt=[
+['Articles',17,['Latest innovations in Google AI Overviews: how to get your content cited','5 AIO optimization best practices every SEO team should be using','AI Overviews: we reverse-engineered them so you don\'t have to','Businesses in ChatGPT: what marketers need to know','*SEO success looks different now','Agentic commerce and Instant Checkout']],
+['Local search news',10,['Google launches AI Overviews in US','Google AI Overviews expanding to more users','Google tests replacing local map pack with AI Overviews','Google AI Overviews begin citing Business Profile reviews']],
+['Webinars',4,['*SEO success looks different now: how to adapt your SEO strategy for AI-driven search','Don\'t go chasing AI yet: prioritizing SEO vs. AI search','Fix your KPI blind spots: tie AI search to performance','AI is rewriting local search']],
+['Podcasts',4,['*SEO success looks different now: a six-step framework for SEO, GEO and AIO','Why AI search trusts some brands and ignores others','From SERP to subreddit','Local search in the age of AI']],
+['Whitepapers',3,['The 2026 Local AI Search Readiness Playbook','AI Overviews vs. the Maps Pack','SEO vs. AI Visibility Quiz']]
+];
+document.getElementById('fmt').innerHTML=fmt.map(f=>`<div><h3>${f[0]}<span>${f[1]}</span></h3><ul>${f[2].map(t=>t[0]==='*'?`<li class="same">${esc(t.slice(1))}</li>`:`<li>${esc(t)}</li>`).join('')}</ul></div>`).join('');
+
+const verts=[['Automotive','Carfax Canada','0'],['Banking','Community bank','1'],['Restaurants','MTY Group (plus a QSR whitepaper)','1'],['Fitness','Econofitness, Fit4less','1'],['Private aviation','NetJets','0']];
+document.getElementById('verts').innerHTML=verts.map(v=>`<tr><td>${esc(v[0])}</td><td>${esc(v[1])}</td><td class="n${v[2]==='0'?' zero':''}">${v[2]}</td></tr>`).join('');
+
+const outline=[
+['What changed, and when','A dated timeline built from the 8 AI Overviews news posts.'],
+['How AI answers choose their sources','Merged from the five AI Overviews guides into one current section.'],
+['Local search: map pack vs. AI Overviews','Summarise the "AI Overviews vs. the Maps Pack" whitepaper; link the full download.'],
+['ChatGPT, agents and the next interfaces','From "Businesses in ChatGPT", "Agentic commerce" and "Marketing to AI agents".'],
+['Measuring AI visibility','From "SEO success looks different now" (article, webinar, podcast) and "Fix your KPI blind spots".'],
+['What it means by industry','Short plays for restaurants, home services and gyms, linking the existing articles.'],
+['FAQ','Six questions pulled from People Also Ask and client calls, with FAQ schema.'],
+['Next step','Local AI Search Readiness Playbook download; TotalSERP and Local SEO service links.']
+];
+document.getElementById('outline').innerHTML=outline.map(o=>`<li><b>${esc(o[0])}</b><small>${esc(o[1])}</small></li>`).join('');
+
+const btn=document.getElementById('copy');
+btn.addEventListener('click',async()=>{
+  const l=document.querySelector('.brief .l');
+  const dl=[...l.querySelectorAll('dt')].map(dt=>`${dt.textContent}: ${dt.nextElementSibling.textContent}`).join('\n');
+  const text=`AI search for multi-location brands: DAC's guide\n\n${dl}\n\nOutline\n`+outline.map((o,i)=>`${i+1}. ${o[0]}: ${o[1]}`).join('\n');
+  try{await navigator.clipboard.writeText(text);btn.textContent='Copied';}catch(e){btn.textContent='Copy not allowed here';}
+  setTimeout(()=>btn.textContent='Copy the brief',2000);
+});
+}
+</script>
+</body>
+</html>
